@@ -1,0 +1,625 @@
+/* =========================
+   GLOBAL - BLACK & GOLD THEME
+========================= */
+
+:root {
+    --bg: #0a0a0a;
+    --bg-soft: #111111;
+    --gold: #c9a227;
+    --gold-light: #e8c547;
+    --gold-dark: #a8861f;
+    --text: #f5f5f5;
+    --text-muted: #b0b0b0;
+    --text-dim: #777777;
+    --border: rgba(201, 162, 39, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 7%;
+    background:
+        linear-gradient(
+            to top,
+            rgba(10, 10, 10, 0.92),
+            rgba(10, 10, 10, 0.25)
+        ),
+        url("images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 1000px;
+    animation: fadeUp 1.2s ease;
+}
+
+.hero-small {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 150px);
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -5px;
+    color: var(--text);
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero-description {
+    margin-top: 30px;
+    max-width: 450px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.35s ease;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: #0a0a0a;
+}
+
+/* =========================
+   GENERAL SECTION
+========================= */
+
+section {
+    padding: 130px 7%;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: clamp(40px, 6vw, 90px);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -3px;
+    color: var(--text);
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.intro-text {
+    font-size: 20px;
+    color: var(--text-muted);
+    max-width: 600px;
+}
+
+.intro-text strong {
+    color: var(--gold);
+}
+
+/* =========================
+   FEATURED WORK
+========================= */
+
+.featured-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 60px;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.4s;
+}
+
+.photo-card:hover {
+    border-color: var(--gold);
+}
+
+.photo-card img {
+    height: 650px;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.photo-card:nth-child(2) img,
+.photo-card:nth-child(3) img {
+    height: 450px;
+}
+
+.photo-card:nth-child(4) img {
+    height: 650px;
+}
+
+.photo-card:hover img {
+    transform: scale(1.04);
+}
+
+.photo-info {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    z-index: 2;
+}
+
+.photo-info h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.photo-info p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+/* =========================
+   CATEGORY
+========================= */
+
+.categories {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(201, 162, 39, 0.2);
+}
+
+.category {
+    position: relative;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--bg-soft);
+}
+
+.category img {
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    transition: 0.6s;
+}
+
+.category:hover img {
+    transform: scale(1.05);
+    opacity: 0.75;
+}
+
+.category-content {
+    position: absolute;
+    bottom: 35px;
+    left: 35px;
+}
+
+.category-number {
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.category h3 {
+    font-size: 35px;
+    font-weight: 400;
+    margin-top: 5px;
+    color: var(--text);
+}
+
+.category p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.about-image img {
+    height: 700px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.about-content p {
+    color: var(--text-muted);
+    margin-top: 30px;
+    font-size: 17px;
+    max-width: 550px;
+}
+
+.about-details {
+    margin-top: 50px;
+    display: grid;
+    gap: 25px;
+}
+
+.detail span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.detail {
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* =========================
+   PHILOSOPHY
+========================= */
+
+.philosophy {
+    background: linear-gradient(180deg, #111111 0%, #0d0d0d 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.philosophy .section-label {
+    color: var(--gold);
+}
+
+.philosophy-grid {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 70px;
+}
+
+.philosophy-item span {
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.philosophy-item h3 {
+    margin: 20px 0;
+    font-size: 35px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.philosophy-item p {
+    color: var(--text-muted);
+    max-width: 300px;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services-list {
+    margin-top: 70px;
+    border-top: 1px solid var(--border);
+}
+
+.service {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr;
+    padding: 35px 0;
+    border-bottom: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.service:hover {
+    padding-left: 15px;
+    border-left: 3px solid var(--gold);
+}
+
+.service-number {
+    color: var(--gold);
+}
+
+.service h3 {
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.service p {
+    color: var(--text-muted);
+}
+
+/* =========================
+   FULL IMAGE
+========================= */
+
+.full-image {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(10, 10, 10, 0.55),
+            rgba(10, 10, 10, 0.55)
+        ),
+        url("images/full-image.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.full-image h2 {
+    font-size: clamp(50px, 9vw, 130px);
+    line-height: 0.9;
+    font-weight: 400;
+    color: var(--gold);
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    text-align: center;
+    padding: 180px 7%;
+}
+
+.contact h2 {
+    font-size: clamp(50px, 9vw, 130px);
+    font-weight: 400;
+    line-height: 0.9;
+    color: var(--text);
+}
+
+.contact p {
+    margin: 40px auto 0;
+    max-width: 500px;
+    color: var(--text-muted);
+}
+
+.contact .btn {
+    margin-top: 40px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    color: var(--text-dim);
+    font-size: 11px;
+}
+
+.social {
+    display: flex;
+    gap: 25px;
+}
+
+.social a {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: var(--gold);
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+    nav {
+        padding: 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    section {
+        padding: 90px 5%;
+    }
+
+    .hero {
+        padding: 30px;
+        min-height: 90vh;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .intro,
+    .about,
+    .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .photo-card img,
+    .photo-card:nth-child(2) img,
+    .photo-card:nth-child(3) img,
+    .photo-card:nth-child(4) img {
+        height: 500px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        min-height: 350px;
+    }
+
+    .about-image img {
+        height: 500px;
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .service {
+        grid-template-columns: 50px 1fr;
+        gap: 10px;
+    }
+
+    .service p {
+        grid-column: 2;
+    }
+
+    .full-image {
+        height: 65vh;
+        background-attachment: scroll;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+    }
+}
